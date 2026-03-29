@@ -46,9 +46,11 @@ export async function POST(request) {
   const annualRate = rateMap[risk] || 0.12;
   const monthlyRate = annualRate / 12;
 
-  // FIRE corpus (25x annual expenses)
+  // FIRE corpus (25x annual expenses, adjusted for 6% inflation)
   const annualExpenses = (totalExpenses + totalEmi) * 12;
-  const fireCorpus = annualExpenses * 25;
+  const inflationRate = 0.06;
+  const futureAnnualExpenses = annualExpenses * Math.pow(1 + inflationRate, yearsToRetire > 0 ? yearsToRetire : 0);
+  const fireCorpus = futureAnnualExpenses * 25;
 
   // Monthly SIP needed
   const months = yearsToRetire * 12;
